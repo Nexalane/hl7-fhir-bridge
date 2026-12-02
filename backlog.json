@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "milestones": [
+    {
+      "id": "foundation",
+      "title": "Foundation"
+    },
+    {
+      "id": "mvp",
+      "title": "Synthetic or offline MVP"
+    },
+    {
+      "id": "extension",
+      "title": "Optional extension"
+    }
+  ],
+  "labels": [
+    {
+      "id": "architecture",
+      "description": "Project boundaries and internal design"
+    },
+    {
+      "id": "feature",
+      "description": "Planned functionality"
+    },
+    {
+      "id": "testing",
+      "description": "Fixtures, automated tests or evaluation"
+    },
+    {
+      "id": "docs",
+      "description": "Contributor and user documentation"
+    },
+    {
+      "id": "security",
+      "description": "Security, privacy, integrity or distribution controls"
+    }
+  ],
+  "project": "hl7-fhir-bridge",
+  "issues": [
+    {
+      "id": "java-module-boundary",
+      "title": "Define Java transformer and Spring adapter boundary",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "architecture",
+        "testing"
+      ],
+      "depends_on": [],
+      "description": "Define the build modules and transformer result API.",
+      "acceptance": [
+        "Transformer core has no Spring dependency, I/O or clock access; adapter depends on core only."
+      ],
+      "test": [
+        "Build and dependency-graph assertions enforce one-way imports and dependency isolation."
+      ],
+      "docs": [
+        "Document module contracts and result codes."
+      ],
+      "security": [
+        "No credentials, network or filesystem access in the core."
+      ]
+    },
+    {
+      "id": "artifact-license-review",
+      "title": "Review dependency and standard licensing",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "docs",
+        "security"
+      ],
+      "depends_on": [],
+      "description": "Pin Java toolchain and exact library/structure/validator artifacts; record licenses and notices.",
+      "acceptance": [
+        "Inventory identifies upstream versions, transitive licenses, selected HAPI HL7v2 terms and triggered redistribution duties."
+      ],
+      "test": [
+        "Review exact resolved dependencies and candidate release/image contents against inventory."
+      ],
+      "docs": [
+        "Record primary sources and release block conditions."
+      ],
+      "security": [
+        "Block distribution of artifacts with unclear terms; do not vendor standard or terminology content."
+      ]
+    },
+    {
+      "id": "synthetic-fixtures",
+      "title": "Create original synthetic ER7 fixtures",
+      "status": "planned",
+      "milestone": "foundation",
+      "labels": [
+        "testing",
+        "docs"
+      ],
+      "depends_on": [],
+      "description": "Write original v2.5.1 ADT and ORU fixtures, both valid and intentionally invalid.",
+      "acceptance": [
+        "Fixtures span required identifiers, supported value types, missing values, invalid versions and ambiguous groups."
+      ],
+      "test": [
+        "Verify exact segmentation and parseable positive fixtures; exercise invalid fixtures against documented failures."
+      ],
+      "docs": [
+        "Describe fictional origins and covered branches."
+      ],
+      "security": [
+        "No copied sample data, real identities or anonymized clinical records."
+      ]
+    },
+    {
+      "id": "adt-a01-mapping",
+      "title": "Map ADT A01 to Patient and Encounter",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing"
+      ],
+      "depends_on": [
+        "java-module-boundary",
+        "artifact-license-review",
+        "synthetic-fixtures"
+      ],
+      "description": "Parse and gate input; construct a Patient and an Encounter with a resolved subject.",
+      "acceptance": [
+        "Supported ADT emits a deterministic R4 collection Bundle; absent identity or unknown class fails explicitly."
+      ],
+      "test": [
+        "Golden JSON, local R4 validation, reference resolution and unknown-class tests."
+      ],
+      "docs": [
+        "Publish mapping and limitations by field."
+      ],
+      "security": [
+        "Errors and warnings contain no raw values."
+      ]
+    },
+    {
+      "id": "oru-r01-mapping",
+      "title": "Map ORU R01 to Patient and Observations",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing"
+      ],
+      "depends_on": [
+        "adt-a01-mapping"
+      ],
+      "description": "Map the supported NM and ST OBX subset and conditionally include Encounter.",
+      "acceptance": [
+        "Each emitted Observation uses a supported status and correct value type; invalid numerics and ambiguous input fail; absent visit does not produce invented Encounter."
+      ],
+      "test": [
+        "Validate R4 JSON, reference targets, status and value handling, and no-visit behavior across multiple OBX segments."
+      ],
+      "docs": [
+        "Document supported OBX fields and deferred grouping."
+      ],
+      "security": [
+        "Do not invent code systems, units, dates or clinical semantics."
+      ]
+    },
+    {
+      "id": "spring-local-demo",
+      "title": "Expose a bounded loopback demo",
+      "status": "planned",
+      "milestone": "mvp",
+      "labels": [
+        "feature",
+        "testing",
+        "security"
+      ],
+      "depends_on": [
+        "adt-a01-mapping",
+        "oru-r01-mapping"
+      ],
+      "description": "Add a single-message HTTP adapter outside the transformer.",
+      "acceptance": [
+        "Demo binds to loopback; status and warning contracts match the architecture; no data is persisted."
+      ],
+      "test": [
+        "Test oversized, malformed and unsupported cases plus captured logs for payload leakage."
+      ],
+      "docs": [
+        "Document local-only startup and synthetic-only restrictions."
+      ],
+      "security": [
+        "Bound size and time; redact payloads and exception messages; no public binding."
+      ]
+    },
+    {
+      "id": "diagnostic-report-grouping",
+      "title": "Evaluate optional DiagnosticReport grouping",
+      "status": "planned",
+      "milestone": "extension",
+      "labels": [
+        "architecture",
+        "feature",
+        "testing"
+      ],
+      "depends_on": [
+        "oru-r01-mapping"
+      ],
+      "description": "Evaluate OBR-to-DiagnosticReport mapping for explicitly supported groups.",
+      "acceptance": [
+        "If approved, one report references only matching Observation resources and has a supported code and status."
+      ],
+      "test": [
+        "Use multi-group synthetic fixtures to check isolation, rejection and R4 validation."
+      ],
+      "docs": [
+        "Write grouping ADR or record why the feature was deferred."
+      ],
+      "security": [
+        "No cross-patient references or unsubstantiated clinical claims."
+      ]
+    }
+  ]
+}
