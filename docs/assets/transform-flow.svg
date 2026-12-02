@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-labelledby="title desc">
+  <title id="title">Planned HL7 v2 to FHIR transform flow</title>
+  <desc id="desc">A synthetic message enters via the local Spring demo or directly from a library test. The Java-only transformer parses the message, gates version and event, maps ADT or ORU, and assembles a local FHIR R4 collection Bundle. Rejections are sanitized and no data is stored or written to a FHIR server.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#465b75"/></marker>
+  </defs>
+  <style>
+    text {font-family:system-ui,-apple-system,sans-serif;fill:#162947}
+    .heading {font-weight:750;font-size:26px}
+    .label {font-weight:700;font-size:18px}
+    .detail {font-size:15px;fill:#344d69}
+    .boundary {font-weight:700;font-size:15px;fill:#35618a;letter-spacing:1px}
+    .edge {fill:none;stroke:#465b75;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <rect x="1" y="1" width="798" height="428" rx="22" fill="#f5f9fe" stroke="#b3c5d8"/>
+  <rect x="32" y="174" width="736" height="117" rx="12" fill="#edf4fb" stroke="#7496b5" stroke-dasharray="6 4"/>
+  <path class="edge" d="M340 111H440"/>
+  <path class="edge" d="M142 140V211" stroke-dasharray="5 4"/>
+  <path class="edge" d="M600 140V158H232V211"/>
+  <path class="edge" d="M254 241H295"/>
+  <path class="edge" d="M505 241H546"/>
+  <path class="edge" d="M400 271V312H202V335"/>
+  <path class="edge" d="M650 271V335"/>
+  <rect x="40" y="81" width="300" height="59" rx="9" fill="#e2f1ff" stroke="#759bbb"/>
+  <rect x="440" y="81" width="320" height="59" rx="9" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="48" y="211" width="206" height="60" rx="8" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="295" y="211" width="210" height="60" rx="8" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="546" y="211" width="206" height="60" rx="8" fill="#ffffff" stroke="#8ea5be"/>
+  <rect x="40" y="335" width="334" height="59" rx="9" fill="#fff1df" stroke="#b99766"/>
+  <rect x="426" y="335" width="334" height="59" rx="9" fill="#e1f4ec" stroke="#6e9a87"/>
+  <text class="heading" x="40" y="48">From synthetic ER7 to a local Bundle</text>
+  <text class="label" x="64" y="107">One synthetic message</text>
+  <text class="detail" x="64" y="127">ER7 · UTF-8 · v2.5.1</text>
+  <text class="label" x="464" y="107">Optional Spring demo</text>
+  <text class="detail" x="464" y="127">Loopback · request limits</text>
+  <text class="detail" x="50" y="167">Direct test</text>
+  <text class="boundary" x="284" y="197">JAVA-ONLY TRANSFORMER · NO I/O</text>
+  <text class="label" x="72" y="237">Parse ER7</text>
+  <text class="detail" x="72" y="258">HAPI HL7v2</text>
+  <text class="label" x="319" y="237">Gate input</text>
+  <text class="detail" x="319" y="258">Version, event, shape</text>
+  <text class="label" x="570" y="237">Map ADT / ORU</text>
+  <text class="detail" x="570" y="258">HAPI FHIR R4</text>
+  <text class="label" x="64" y="361">Sanitized failure</text>
+  <text class="detail" x="64" y="381">No raw input or stack traces</text>
+  <text class="label" x="450" y="361">R4 collection Bundle</text>
+  <text class="detail" x="450" y="381">Internal references · no server writes</text>
+</svg>
