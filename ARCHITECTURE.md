@@ -1,5 +1,7 @@
 # Planned architecture
 
+[Detailed architecture views](docs/architecture/flows.md).
+
 `transformer` is a JVM library with no Spring imports or network, filesystem or persistence access. It uses HAPI HL7v2 to parse a single ER7 message and HAPI FHIR to build R4 resources. `adapter-spring` owns a local, loopback-bound HTTP demo, request-size/timeout limits, transport errors and logging redaction. Tests invoke the library directly; no service or terminology download is necessary for the supported fixtures.
 
 ```mermaid
